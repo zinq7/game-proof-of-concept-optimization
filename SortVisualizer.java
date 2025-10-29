@@ -9,23 +9,28 @@ public class SortVisualizer {
     public int[] heights;
     public SortApp app; // ..
 
-    public static final int GRID_SIZE = 20;
-    public static final int ITERATIONS = 1000;
-    public static final boolean VISUAL = true;
+    public static int gridSize = 3;
+
+    public static final int ITERATIONS = 100000;
+    public static final boolean VISUAL = false;
+    public static final int MAX_GRIDSIZE = 6;
 
     private HashMap<Integer, ArrayList<Integer>> map = new HashMap<>();
 
     public SortVisualizer() {
-        all = new int[GRID_SIZE][];
-        heights = new int[GRID_SIZE];
+        all = new int[gridSize][];
+        heights = new int[gridSize];
 
         if (!VISUAL) {
-            manual();
+            for (int i = 3; i <= MAX_GRIDSIZE; i++) {
+                gridSize = i;
+                System.out.println("TEST GRIDSIZE " + gridSize + " -----------------------------");
+                manual();
+                System.out.println("END TEST -------------------------------\n");
+            }
         } else {
             visual();
         }
-        
-        
     }
 
     public void visual() {
@@ -108,9 +113,12 @@ public class SortVisualizer {
     }
 
     private void makeAll() {
-        for (int i = 0; i < GRID_SIZE; i++) {
-            all[i] = new int[GRID_SIZE];
-            for (int j = 0; j < GRID_SIZE; j++) {
+        all = new int[gridSize][];
+        heights = new int[gridSize];
+
+        for (int i = 0; i < gridSize; i++) {
+            all[i] = new int[gridSize];
+            for (int j = 0; j < gridSize; j++) {
                 all[i][j] = fillValue();
             }
             heights[i] = i; // fill heights too
@@ -128,9 +136,9 @@ public class SortVisualizer {
     private int sortRecursive(ArrayList<Integer> chosen) {
         ArrayList<Integer> options = new ArrayList<>();
 
-        if (chosen.size() == GRID_SIZE) {
+        if (chosen.size() == gridSize) {
             int sum = 0;
-            for (int i = 0; i < GRID_SIZE; i++) {
+            for (int i = 0; i < gridSize; i++) {
                 sum += all[chosen.get(i)][i];
             }
 
@@ -138,7 +146,7 @@ public class SortVisualizer {
             return sum;
         }
 
-        for (int i = 0; i < GRID_SIZE; i++) {
+        for (int i = 0; i < gridSize; i++) {
             if (!chosen.contains(i)) {
                 ArrayList<Integer> copy = new ArrayList<>(chosen);
                 copy.add(i);
@@ -150,7 +158,7 @@ public class SortVisualizer {
     }
 
     private void sort(boolean visual) {
-        for (int level = 0; level < GRID_SIZE; level++) {
+        for (int level = 0; level < gridSize; level++) {
             // delay !
             if (visual) {
                 try {
@@ -166,7 +174,7 @@ public class SortVisualizer {
             }
 
             int currentPosition = lst.indexOf(level);
-            for (int positionEnd = 0; positionEnd < GRID_SIZE; positionEnd++) {
+            for (int positionEnd = 0; positionEnd < gridSize; positionEnd++) {
                 if (positionEnd == currentPosition) {
                     continue;
                 }
@@ -193,7 +201,7 @@ public class SortVisualizer {
 
     private int getValue() {
         int maxIterative = 0;
-        for (int i = 0; i < GRID_SIZE; i++) {
+        for (int i = 0; i < gridSize; i++) {
             maxIterative += all[heights[i]][i];
         }
         return maxIterative;

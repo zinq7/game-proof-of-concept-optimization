@@ -1,5 +1,4 @@
 import javax.swing.*;
-import javax.swing.GroupLayout.Alignment;
 
 import java.awt.*;
 
@@ -7,8 +6,8 @@ public class SortApp extends JFrame {
     private int[][] all;
     private int[] heights;
 
-    private final int WIDTH = 50 * SortVisualizer.GRID_SIZE;
-    private final int HEIGHT = 50 * SortVisualizer.GRID_SIZE;
+    private final int WIDTH = 50 * SortVisualizer.gridSize;
+    private final int HEIGHT = 50 * SortVisualizer.gridSize;
 
     private JPanel contents;
     private JTextPane[][] contentPanes;
@@ -21,12 +20,12 @@ public class SortApp extends JFrame {
         this.setSize(WIDTH, HEIGHT);
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        contents = new JPanel(new GridLayout(SortVisualizer.GRID_SIZE, SortVisualizer.GRID_SIZE));
+        contents = new JPanel(new GridLayout(SortVisualizer.gridSize, SortVisualizer.gridSize));
 
-        contentPanes = new JTextPane[SortVisualizer.GRID_SIZE][];
-        for (int y = 0; y < SortVisualizer.GRID_SIZE; y++) {
-            contentPanes[y] = new JTextPane[SortVisualizer.GRID_SIZE];
-            for (int x = 0; x < SortVisualizer.GRID_SIZE; x++) {
+        contentPanes = new JTextPane[SortVisualizer.gridSize][];
+        for (int y = 0; y < SortVisualizer.gridSize; y++) {
+            contentPanes[y] = new JTextPane[SortVisualizer.gridSize];
+            for (int x = 0; x < SortVisualizer.gridSize; x++) {
                 contentPanes[y][x] = new JTextPane();
                 contentPanes[y][x].setText(all[y][x] + "");
 
@@ -51,8 +50,8 @@ public class SortApp extends JFrame {
 
     private void updateApp() {
         // ... update the app
-        for (int y = 0; y < SortVisualizer.GRID_SIZE; y++) {
-            for (int x = 0; x < SortVisualizer.GRID_SIZE; x++) {
+        for (int y = 0; y < SortVisualizer.gridSize; y++) {
+            for (int x = 0; x < SortVisualizer.gridSize; x++) {
                 if (!contentPanes[y][x].getText().equals(all[y][x] + "")) {
                     contentPanes[y][x].setText(all[y][x] + "");
                     contentPanes[y][x].setBackground(Color.GREEN); // green if changed
